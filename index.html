@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ထိုင်း - မြန်မာ ဘာသာစကားနှင့် ဝေါဟာရဘဏ်</title>
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="min-h-screen flex justify-center bg-slate-200 text-slate-800">
+
+  <div class="w-full max-w-md bg-slate-50 min-h-screen sm:my-3 sm:min-h-[780px] sm:max-h-[860px] sm:rounded-[2rem] sm:shadow-2xl sm:border sm:border-slate-300 flex flex-col relative overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-700 via-blue-800 to-indigo-800 text-white px-4 pt-4 pb-3.5 shadow-md z-20 shrink-0">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight">ထိုင်း - မြန်မာ စကားလမ်းညွှန်</h1>
+          <p class="text-[11px] text-blue-200 mt-0.5">စကားပြော • ဝေါဟာရဘဏ် • ဗျည်း/သရ • ဘာသာပြန်</p>
+        </div>
+        <div class="bg-white/15 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 border border-white/10">
+          <span>🇹🇭</span><span class="text-blue-200">⇄</span><span>🇲🇲</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Toast -->
+    <div id="toast-banner" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg border border-slate-700 max-w-[90%] text-center">
+      <span id="toast-text"></span>
+    </div>
+
+    <main class="flex-1 overflow-y-auto pb-24 px-4 pt-4 space-y-3.5">
+
+      <!-- TAB 1: Phrases -->
+      <section id="view-phrases" class="space-y-3 fade-in">
+        <div class="relative">
+          <input type="text" id="phrase-search" oninput="renderPhrases()" placeholder="စကားလုံး/ရောဂါ ရှာဖွေရန် (ဥပမာ - သွေးတိုး၊ အစာအိမ်၊ ပတ်စ်ပို့)..."
+            class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="flex items-center justify-between px-1">
+          <span id="phrase-section-title" class="text-xs font-bold text-slate-600">စကားပြောများ</span>
+          <span id="phrase-count" class="text-[11px] font-bold bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full">0 ခု</span>
+        </div>
+        <div id="phrases-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- TAB 2: Vocabulary -->
+      <section id="view-vocab" class="hidden space-y-3 fade-in">
+        <div class="bg-gradient-to-r from-indigo-600 to-blue-700 rounded-2xl p-3.5 text-white shadow-sm flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold">📚 ဝေါဟာရဘဏ် (Vocabulary Bank)</h2>
+            <p class="text-[11px] text-blue-100 mt-0.5">ကြိယာ၊ နာမဝိသေသန၊ နာမ်နှင့် အချိန်/ကိန်းဂဏန်းများ</p>
+          </div>
+          <div class="text-right bg-white/15 px-3 py-1.5 rounded-xl border border-white/15">
+            <div id="vocab-total-badge" class="text-sm font-bold leading-none">0</div>
+            <div class="text-[10px] text-blue-100 mt-0.5">စုစုပေါင်း</div>
+          </div>
+        </div>
+        <div class="relative">
+          <input type="text" id="vocab-search" oninput="renderVocabBank()" placeholder="ဝေါဟာရ ရှာဖွေရန် (မြန်မာ သို့မဟုတ် ထိုင်းလို ရိုက်ရှာပါ)..."
+            class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <div id="vocab-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="flex items-center justify-between px-1">
+          <span id="vocab-group-title" class="text-xs font-bold text-slate-600">ဝေါဟာရစာရင်း</span>
+          <span id="vocab-filtered-count" class="text-[11px] font-bold bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full">0 လုံး</span>
+        </div>
+        <div id="vocab-list" class="space-y-2"></div>
+      </section>
+
+      <!-- TAB 3: Alphabet -->
+      <section id="view-alphabet" class="hidden space-y-3 fade-in">
+        <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1 rounded-xl">
+          <button id="subtab-consonants" onclick="switchAlphaTab('consonants')" class="py-2 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition">ဗျည်း ၄၄ လုံး (พยัญชนะ)</button>
+          <button id="subtab-vowels" onclick="switchAlphaTab('vowels')" class="py-2 rounded-lg text-xs font-bold text-slate-600 transition">သရများ (สระ)</button>
+        </div>
+
+        <div id="alpha-consonants-view" class="space-y-2.5">
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="filterConsonants('all')" data-ccls="all" class="ccls-pill px-3 py-1 rounded-full text-[11px] font-bold bg-blue-700 text-white shrink-0">အားလုံး (၄၄)</button>
+            <button onclick="filterConsonants('mid')" data-ccls="mid" class="ccls-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 shrink-0">အလယ်ဗျည်း (၉)</button>
+            <button onclick="filterConsonants('high')" data-ccls="high" class="ccls-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 shrink-0">အမြင့်ဗျည်း (၁၁)</button>
+            <button onclick="filterConsonants('low')" data-ccls="low" class="ccls-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200 shrink-0">အနိမ့်ဗျည်း (၂၄)</button>
+          </div>
+          <div id="consonants-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div id="alpha-vowels-view" class="hidden space-y-2.5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] text-emerald-900">
+            သရကတ်တစ်ခုချင်းစီကို နှိပ်၍ အသံတို/အသံရှည် ထွက်ပုံကို နားထောင်ပါ
+          </div>
+          <div id="vowels-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Translator -->
+      <section id="view-translator" class="hidden space-y-3 fade-in">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between bg-slate-100 p-1.5 rounded-xl">
+            <span id="trans-from-label" class="flex-1 text-center text-xs font-bold text-blue-800 py-1.5">🇲🇲 မြန်မာ (Myanmar)</span>
+            <button onclick="swapTranslationLang()" class="p-2 bg-white rounded-lg shadow-sm border border-slate-200 text-blue-700 hover:bg-blue-50 active:scale-95 transition" title="ပြောင်းရန်">⇄</button>
+            <span id="trans-to-label" class="flex-1 text-center text-xs font-bold text-indigo-800 py-1.5">🇹🇭 ထိုင်း (Thai)</span>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="text-[11px] font-semibold text-slate-500">ဘာသာပြန်လိုသော စာသား ရိုက်ထည့်ပါ</label>
+              <button onclick="clearTranslator()" class="text-[11px] text-rose-600 font-semibold">ရှင်းမည်</button>
+            </div>
+            <textarea id="trans-input" rows="3" placeholder="ဥပမာ - ကျွန်တော် သွေးတိုးရောဂါ ရှိပါတယ် ဆရာဝန်နဲ့ ပြချင်ပါတယ်..."
+              class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/70"></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="quickTranslate('နေမကောင်းလို့ ဆေးရုံသွားချင်ပါတယ်')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full">ဆေးရုံသွားချင်တယ်</button>
+            <button onclick="quickTranslate('ပတ်စ်ပို့ ရှိပါတယ်')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full">ပတ်စ်ပို့ ရှိပါတယ်</button>
+            <button onclick="quickTranslate('ဒါ ဘယ်လောက်လဲ')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-full">ဒါ ဘယ်လောက်လဲ</button>
+          </div>
+
+          <button id="trans-submit-btn" onclick="performTranslation()" class="w-full py-3 bg-blue-700 hover:bg-blue-800 active:scale-[0.99] text-white font-bold rounded-xl shadow-sm text-sm transition flex items-center justify-center gap-2">
+            <span>🌐 ဘာသာပြန်မည် (Translate)</span>
+          </button>
+
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="trans-mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700">ရလဒ် (Result)</span>
+              <div class="flex items-center gap-2">
+                <button id="trans-speak-btn" onclick="speakTranslatedText()" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">🔊 အသံထွက်</button>
+                <button onclick="copyTranslatedText()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-100">📋 ကူးယူမည်</button>
+              </div>
+            </div>
+            <div id="trans-output" class="thai-font text-lg font-bold text-slate-900 min-h-[42px] leading-relaxed break-words">ဘာသာပြန်ရလဒ် ဤနေရာတွင် ပေါ်လာပါမည်...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Quiz -->
+      <section id="view-quiz" class="hidden space-y-3 fade-in">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-600">ဝေါဟာရ ဉာဏ်စမ်း</span>
+            <div class="flex items-center gap-2">
+              <span id="quiz-streak" class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">🔥 0</span>
+              <span id="quiz-score" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">ရမှတ်: 0</span>
+            </div>
+          </div>
+          <div class="bg-gradient-to-b from-slate-50 to-blue-50/60 border border-slate-200/80 rounded-2xl p-5 text-center">
+            <span id="quiz-cat-hint" class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 mb-2">ကဏ္ဍ</span>
+            <div id="q-thai" class="thai-font text-3xl font-bold text-blue-800 my-2">สวัสดี</div>
+            <div id="q-pron" class="text-xs text-slate-500 mb-3">ဆဝါဒီ</div>
+            <button id="q-speak-btn" onclick="speakCurrentQuiz()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-600 text-white text-xs font-bold shadow-sm hover:bg-blue-700">
+              <span>🔊 အသံနားထောင်</span>
+            </button>
+          </div>
+          <div id="q-options" class="space-y-2.5"></div>
+          <div id="q-feedback" class="min-h-[42px] rounded-xl flex items-center justify-center text-xs font-bold px-3 text-center"></div>
+          <button onclick="nextQuizQuestion()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition">နောက်မေးခွန်းတစ်ခု ↻</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 fixed bottom-0 w-full max-w-md z-30 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]" style="padding-bottom: max(0.375rem, env(safe-area-inset-bottom));">
+      <button onclick="switchMainTab('phrases')" id="nav-phrases" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 bg-blue-50/80 font-bold"><span class="text-lg leading-none">🗣️</span><span class="text-[10px] mt-1">စကားပြော</span></button>
+      <button onclick="switchMainTab('vocab')" id="nav-vocab" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium"><span class="text-lg leading-none">📚</span><span class="text-[10px] mt-1">ဝေါဟာရဘဏ်</span></button>
+      <button onclick="switchMainTab('alphabet')" id="nav-alphabet" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium"><span class="text-lg leading-none">กข</span><span class="text-[10px] mt-1">ဗျည်း/သရ</span></button>
+      <button onclick="switchMainTab('translator')" id="nav-translator" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium"><span class="text-lg leading-none">🌐</span><span class="text-[10px] mt-1">ဘာသာပြန်</span></button>
+      <button onclick="switchMainTab('quiz')" id="nav-quiz" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 hover:text-slate-800 font-medium"><span class="text-lg leading-none">🎯</span><span class="text-[10px] mt-1">ဉာဏ်စမ်း</span></button>
+    </nav>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
